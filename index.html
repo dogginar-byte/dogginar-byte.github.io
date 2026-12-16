@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>LocalTool Hub — Free browser tools that never upload your files</title>
+<meta name="description" content="A growing set of free browser tools — image converter, compressor and image-to-PDF — that run entirely on your device. No uploads, no sign-up." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://dogginar-byte.github.io/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LocalTool Hub" />
+<meta property="og:url" content="https://dogginar-byte.github.io/" />
+<meta property="og:title" content="LocalTool Hub — Private browser tools, zero uploads" />
+<meta property="og:description" content="Free tools that convert, compress and merge files on your own device. Your files never leave your browser." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c6b4f'/%3E%3Cpath d='M16 6l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V9z' fill='%23c8f169'/%3E%3C/svg%3E" />
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#edf0ec; --surface:#fff; --surface2:#f4f6f3; --ink:#14201b; --muted:#5b6a62;
+  --line:#d8ded8; --accent:#0c6b4f; --accent-ink:#fff; --lime:#c8f169; --header:#101b16;
+  --header-ink:#eef4ee; --radius:18px; --shadow:0 18px 45px rgba(16,32,24,.10);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1411;--surface:#151f1a;--surface2:#1a2620;--ink:#e8f0ea;--muted:#9db0a4;
+  --line:#2a3830;--accent:#2fae82;--accent-ink:#07130d;--header:#0a120e;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.site{background:var(--header);color:var(--header-ink);border-bottom:1px solid rgba(255,255,255,.08)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand span.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--lime);font-size:15px}
+header.site nav a{color:var(--header-ink);opacity:.82;text-decoration:none;font-size:14px;margin-left:18px}
+header.site nav a:hover{opacity:1;text-decoration:underline}
+main{padding:56px 0 8px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:46ch;margin:0 0 26px}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:650;padding:13px 22px;border-radius:14px;box-shadow:var(--shadow)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);
+  background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.badge b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:44px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+.card p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.card .tag{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--surface2);
+  border:1px solid var(--line);border-radius:8px;padding:2px 7px;margin-right:6px;display:inline-block;margin-bottom:8px}
+.card a.go{font-weight:650;text-decoration:none}
+.card.soon{opacity:.72}
+section.block{margin:52px 0 0}
+section.block h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px}
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 6px;box-shadow:var(--shadow)}
+.prose h3{font-size:16px;margin:18px 0 6px}
+.prose p,.prose li{color:var(--muted);font-size:14.7px}
+.prose ul{padding-left:20px}
+footer.site{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer.site nav a{color:var(--muted);text-decoration:none;margin-right:16px}
+footer.site nav a:hover{color:var(--ink);text-decoration:underline}
+.adslot{max-width:980px;margin:36px auto 0;padding:0 20px}
+.adslot > div{border:1px dashed var(--line);border-radius:12px;min-height:90px;display:grid;place-items:center;
+  color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark">◆</span> LocalTool Hub</div>
+    <nav aria-label="Site">
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="badge">🔒 <b>0 uploads</b> · everything runs in your browser</p>
+    <h1>Free tools that keep your files on your device.</h1>
+    <p class="lead">Convert, compress and merge images without sending a single byte to a server. No account, no watermark, no file size paywall.</p>
+    <a class="cta" href="https://dogginar-byte.github.io/dogginar/">Open the image tools →</a>
+  </section>
+
+  <section id="tools">
+    <div class="grid">
+      <article class="card">
+        <span class="tag">01</span>
+        <h3>Image Converter, Compressor &amp; Image to PDF</h3>
+        <p>PNG · JPEG · WebP conversion, quality-controlled compression, automatic EXIF removal, batch ZIP download, and merging images into a single PDF.</p>
+        <a class="go" href="https://dogginar-byte.github.io/dogginar/">Open tool →</a>
+      </article>
+      <article class="card soon">
+        <span class="tag">02</span>
+        <h3>Next tool — in development</h3>
+        <p>More small utilities are being added here. Each one is built the same way: works offline, no sign-up, nothing uploaded.</p>
+        <a class="go" href="#contact">Suggest a tool →</a>
+      </article>
+    </div>
+  </section>
+
+  <div class="adslot" aria-hidden="true"><div>Advertisement</div></div>
+
+  <section class="block" id="about">
+    <h2>About this site</h2>
+    <div class="prose">
+      <p>LocalTool Hub is a small collection of browser utilities for people who would rather not upload private files to a stranger's server. Every tool is a static page that does its work with the browser's own APIs, so it works on a phone, on a laptop, and even on a slow connection once loaded.</p>
+      <p>The site is run by an independent developer. It is free to use, and advertising keeps it free.</p>
+    </div>
+  </section>
+
+  <section class="block" id="privacy">
+    <h2>Privacy Policy</h2>
+    <div class="prose">
+      <h3>Your files</h3>
+      <p>Files you open in the tools are processed locally in your browser. They are never uploaded, transmitted or stored by us, and we cannot see, access or recover them. Closing or reloading the tab discards everything.</p>
+      <h3>Data we collect</h3>
+      <p>The tools themselves collect no personal data and set no cookies. Like most websites, the hosting provider may keep standard server logs (IP address, browser type, time of visit) for security and reliability.</p>
+      <h3>Advertising and cookies</h3>
+      <p>This site may display advertising served by third parties such as Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the internet. You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ad Settings</a>, and opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>. Visitors in the EEA, the UK and Switzerland are shown a consent notice where required by law.</p>
+      <h3>Analytics</h3>
+      <p>This site does not run its own analytics scripts. Hosting-level logs are used only for security and reliability.</p>
+      <h3>Your choices</h3>
+      <p>You can block or delete cookies in your browser settings at any time; the tools themselves keep working because they do not depend on cookies.</p>
+      <h3>Children</h3>
+      <p>This site is not directed at children under 13 and we do not knowingly collect their personal information.</p>
+      <h3>Changes</h3>
+      <p>If this policy changes, the updated version will be published on this page with a new date.</p>
+      <p><em>Last updated: 2026-12-16</em></p>
+    </div>
+  </section>
+
+  <section class="block" id="terms">
+    <h2>Terms of Use</h2>
+    <div class="prose">
+      <ul>
+        <li>These tools are provided free of charge, “as is”, without warranties of any kind. Always keep your original files and check results before deleting sources.</li>
+        <li>You are responsible for ensuring you have the right to process and use the files you open here, and for how you use the outputs.</li>
+        <li>Because processing happens on your device, results can vary slightly between browsers and versions (for example WebP encoding support).</li>
+        <li>To the maximum extent permitted by law, the operator is not liable for data loss or damages arising from use of these tools.</li>
+        <li>Continued use of this site means you accept these terms and the Privacy Policy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <h2>Contact</h2>
+    <div class="prose">
+      <p>Questions, bug reports or tool requests are welcome through GitHub at <a href="https://github.com/dogginar-byte" rel="noopener nofollow" target="_blank">@dogginar-byte</a>.</p>
+      <p>For privacy questions, the same channel reaches the site operator.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>© 2026 LocalTool Hub. Files stay on your device.</p>
+  </div>
+</footer>
+</body>
+</html>
