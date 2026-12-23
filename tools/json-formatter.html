@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>JSON Formatter, Validator & Minifier — LocalTool Hub</title>
+<meta name="description" content="Free browser-only JSON formatter, validator, key sorter, and minifier. Never uploads your data." />
+<meta name="robots" content="index, follow" />
+
+<link rel="canonical" href="https://dogginar-byte.github.io/tools/json-formatter.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LocalTool Hub" />
+<meta property="og:url" content="https://dogginar-byte.github.io/tools/json-formatter.html" />
+<meta property="og:title" content="JSON Formatter, Validator & Minifier — LocalTool Hub" />
+<meta property="og:description" content="Free browser-only JSON formatter, validator, key sorter, and minifier. Never uploads your data." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c6b4f'/%3E%3Cpath d='M16 6l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V9z' fill='%23c8f169'/%3E%3C/svg%3E" />
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#edf0ec; --surface:#fff; --surface2:#f4f6f3; --ink:#14201b; --muted:#526159;
+  --line:#d5dcd6; --accent:#0c6b4f; --accent-ink:#fff; --lime:#c8f169; --header:#101b16;
+  --header-ink:#eef4ee; --radius:16px; --shadow:0 12px 32px rgba(16,32,24,.08);
+  --danger:#b42318; --ok:#067647;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1411;--surface:#151f1a;--surface2:#1b2821;--ink:#e8f0ea;--muted:#9fb2a6;
+  --line:#2a3830;--accent:#2fae82;--accent-ink:#07130d;--header:#0a120e;--shadow:0 12px 32px rgba(0,0,0,.35);
+  --danger:#f97066;--ok:#32d583}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header.site{background:var(--header);color:var(--header-ink);border-bottom:1px solid rgba(255,255,255,.08)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;color:var(--header-ink);text-decoration:none}
+.brand span.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--lime);font-size:15px}
+header.site nav{display:flex;flex-wrap:wrap;gap:16px}
+header.site nav a{color:var(--header-ink);opacity:.86;text-decoration:none;font-size:14px}
+header.site nav a:hover{opacity:1;text-decoration:underline}
+main{padding:40px 0 24px}
+.hero h1{font-size:clamp(28px,4.4vw,42px);line-height:1.18;letter-spacing:-.02em;margin:0 0 14px}
+.hero p.lead{font-size:clamp(16px,2vw,18.5px);color:var(--muted);max-width:54ch;margin:0 0 24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:650;padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);border:none;cursor:pointer;font-size:15px}
+.cta.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);
+  background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.badge b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:20px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card h3{margin:0 0 8px;font-size:17.5px;letter-spacing:-.01em}
+.card p{margin:0 0 14px;color:var(--muted);font-size:14.5px;flex:1}
+.card .tag{font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--surface2);
+  border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin-right:6px;display:inline-block;margin-bottom:10px;width:fit-content}
+.card a.go{font-weight:650;text-decoration:none;font-size:14.5px}
+section.block{margin:46px 0 0}
+section.block h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px}
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.prose h1{font-size:clamp(24px,3.6vw,34px);line-height:1.22;margin:0 0 12px}
+.prose h2{font-size:20px;margin:28px 0 10px}
+.prose h3{font-size:16.5px;margin:20px 0 6px}
+.prose p,.prose li{color:var(--muted);font-size:15px}
+.prose ul,.prose ol{padding-left:20px}
+.prose table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+.prose th{background:var(--surface2);color:var(--ink)}
+.tool-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin:18px 0 28px}
+label.fld{display:block;font-weight:600;font-size:13.5px;margin:12px 0 6px;color:var(--ink)}
+textarea,input[type="text"],input[type="number"],select{
+  width:100%;background:var(--surface2);color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;padding:11px 12px;font-family:var(--mono);font-size:13.5px}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:10px 0}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+button.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:10px;
+  padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer}
+button.btn.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:20px;font-weight:700;font-family:var(--mono);margin-top:2px}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px;margin-top:10px;border:1px solid var(--line);background:var(--surface2)}
+.msg.ok{color:var(--ok);border-color:var(--ok)}
+.msg.err{color:var(--danger);border-color:var(--danger)}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.breadcrumb a{text-decoration:none}
+.meta{font-size:13px;color:var(--muted);margin-bottom:18px}
+footer.site{border-top:1px solid var(--line);margin-top:52px;padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
+footer.site nav a{color:var(--muted);text-decoration:none}
+footer.site nav a:hover{color:var(--ink);text-decoration:underline}
+.check-list{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+.check-list label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);cursor:pointer}
+.pw-out{font-family:var(--mono);font-size:17px;word-break:break-all;background:var(--surface2);
+  border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;min-height:52px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132379225875591"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">◆</span> LocalTool Hub</a>
+    <nav aria-label="Site">
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="breadcrumb"><a href="../index.html">Home</a> / Tools / JSON Formatter</div>
+<section class="hero">
+  <h1>JSON Formatter, Validator &amp; Minifier</h1>
+  <p class="lead">Format, validate, minify, and sort JSON entirely inside your browser. Sensitive API payloads and config files are never transmitted anywhere.</p>
+</section>
+<div class="tool-panel">
+  <label class="fld" for="json-in">Input JSON</label>
+  <textarea id="json-in" placeholder='{"name":"LocalTool Hub","local":true,"tools":["image","json","password"]}'></textarea>
+  <div class="btn-row">
+    <button class="btn" id="btn-pretty2">Format (2 spaces)</button>
+    <button class="btn sec" id="btn-pretty4">Format (4 spaces)</button>
+    <button class="btn sec" id="btn-sort">Sort Keys</button>
+    <button class="btn sec" id="btn-minify">Minify</button>
+    <button class="btn sec" id="btn-sample">Load Sample</button>
+    <button class="btn sec" id="btn-copy">Copy Output</button>
+    <button class="btn sec" id="btn-dl">Download .json</button>
+  </div>
+  <div id="json-msg" class="msg">Paste JSON above and choose an action to validate or transform it.</div>
+  <label class="fld" for="json-out">Output</label>
+  <textarea id="json-out" readonly placeholder="Formatted JSON will appear here..."></textarea>
+</div>
+<section class="prose">
+  <h2>Why Use a Local JSON Formatter?</h2>
+  <p>Developers routinely paste configuration files, webhook payloads, database exports, and API responses into online formatters. If that data contains customer emails, internal IDs, or private tokens, sending it to a third-party backend creates unnecessary exposure. This tool runs <code>JSON.parse()</code> and <code>JSON.stringify()</code> purely in your browser memory.</p>
+  <h2>Common JSON Validation Errors</h2>
+  <ul>
+    <li><strong>Trailing commas:</strong> Standard JSON forbids a comma after the last item in an object or array.</li>
+    <li><strong>Single quotes:</strong> Both object keys and string values must use double quotes (<code>"key"</code>).</li>
+    <li><strong>Unescaped newlines or tabs:</strong> Line breaks inside JSON strings must be written as <code>\n</code>.</li>
+    <li><strong>Comments:</strong> Standard JSON does not support <code>//</code> or <code>/* */</code> comments.</li>
+  </ul>
+</section>
+<script>
+const $in = document.getElementById('json-in');
+const $out = document.getElementById('json-out');
+const $msg = document.getElementById('json-msg');
+function show(ok, text){ $msg.className = 'msg ' + (ok ? 'ok' : 'err'); $msg.textContent = text; }
+function sortDeep(v){
+  if (Array.isArray(v)) return v.map(sortDeep);
+  if (v && typeof v === 'object'){
+    return Object.keys(v).sort().reduce((acc, k) => { acc[k] = sortDeep(v[k]); return acc; }, {});
+  }
+  return v;
+}
+function run(mode){
+  const raw = $in.value.trim();
+  if (!raw){ show(false, 'Please enter JSON first.'); return; }
+  try {
+    const parsed = JSON.parse(raw);
+    let out = '';
+    if (mode === 'p2') out = JSON.stringify(parsed, null, 2);
+    else if (mode === 'p4') out = JSON.stringify(parsed, null, 4);
+    else if (mode === 'min') out = JSON.stringify(parsed);
+    else if (mode === 'sort') out = JSON.stringify(sortDeep(parsed), null, 2);
+    $out.value = out;
+    const bytes = new TextEncoder().encode(out).length;
+    show(true, `Valid JSON · ${bytes.toLocaleString()} bytes (UTF-8) · ${out.split('\n').length} line(s)`);
+  } catch (e) {
+    $out.value = '';
+    show(false, 'Invalid JSON: ' + e.message);
+  }
+}
+document.getElementById('btn-pretty2').onclick = () => run('p2');
+document.getElementById('btn-pretty4').onclick = () => run('p4');
+document.getElementById('btn-sort').onclick = () => run('sort');
+document.getElementById('btn-minify').onclick = () => run('min');
+document.getElementById('btn-sample').onclick = () => {
+  $in.value = '{"service":"LocalTool Hub","version":2,"privacy":{"uploads":false,"cookies":false},"features":["formatter","validator","minifier"]}';
+  run('p2');
+};
+document.getElementById('btn-copy').onclick = async () => {
+  if (!$out.value) return;
+  await navigator.clipboard.writeText($out.value);
+  show(true, 'Copied formatted JSON to clipboard.');
+};
+document.getElementById('btn-dl').onclick = () => {
+  if (!$out.value) return;
+  const blob = new Blob([$out.value], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'formatted.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+</script>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../dogginar/">Image Tools</a>
+      <a href="../tools/json-formatter.html">JSON Formatter</a>
+      <a href="../tools/password-generator.html">Password &amp; Hash</a>
+      <a href="../tools/text-tools.html">Text &amp; Byte Counter</a>
+      <a href="../tools/aspect-ratio.html">Aspect Ratio</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <p>© 2026 LocalTool Hub. All tools run locally in your browser — files and text never leave your device.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -4,69 +4,101 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<title>LocalTool Hub — Free browser tools that never upload your files</title>
-<meta name="description" content="A growing set of free browser tools — image converter, compressor and image-to-PDF — that run entirely on your device. No uploads, no sign-up." />
+<title>LocalTool Hub — Free Private Browser Tools & Guides</title>
+<meta name="description" content="5 free client-side browser tools (image converter, JSON formatter, password & SHA-256 generator, UTF-8 byte counter, aspect ratio calculator) plus practical format and privacy guides." />
 <meta name="robots" content="index, follow" />
 <meta name="google-site-verification" content="zB0EbAPL31bfjI7N76x-7kO4pfLeogAf-CZhsv1uGzc" />
 <link rel="canonical" href="https://dogginar-byte.github.io/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="LocalTool Hub" />
 <meta property="og:url" content="https://dogginar-byte.github.io/" />
-<meta property="og:title" content="LocalTool Hub — Private browser tools, zero uploads" />
-<meta property="og:description" content="Free tools that convert, compress and merge files on your own device. Your files never leave your browser." />
+<meta property="og:title" content="LocalTool Hub — Free Private Browser Tools & Guides" />
+<meta property="og:description" content="5 free client-side browser tools (image converter, JSON formatter, password & SHA-256 generator, UTF-8 byte counter, aspect ratio calculator) plus practical format and privacy guides." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c6b4f'/%3E%3Cpath d='M16 6l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V9z' fill='%23c8f169'/%3E%3C/svg%3E" />
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#edf0ec; --surface:#fff; --surface2:#f4f6f3; --ink:#14201b; --muted:#5b6a62;
-  --line:#d8ded8; --accent:#0c6b4f; --accent-ink:#fff; --lime:#c8f169; --header:#101b16;
-  --header-ink:#eef4ee; --radius:18px; --shadow:0 18px 45px rgba(16,32,24,.10);
+  --bg:#edf0ec; --surface:#fff; --surface2:#f4f6f3; --ink:#14201b; --muted:#526159;
+  --line:#d5dcd6; --accent:#0c6b4f; --accent-ink:#fff; --lime:#c8f169; --header:#101b16;
+  --header-ink:#eef4ee; --radius:16px; --shadow:0 12px 32px rgba(16,32,24,.08);
+  --danger:#b42318; --ok:#067647;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0d1411;--surface:#151f1a;--surface2:#1a2620;--ink:#e8f0ea;--muted:#9db0a4;
-  --line:#2a3830;--accent:#2fae82;--accent-ink:#07130d;--header:#0a120e;--shadow:0 18px 45px rgba(0,0,0,.35)}
+  :root{--bg:#0d1411;--surface:#151f1a;--surface2:#1b2821;--ink:#e8f0ea;--muted:#9fb2a6;
+  --line:#2a3830;--accent:#2fae82;--accent-ink:#07130d;--header:#0a120e;--shadow:0 12px 32px rgba(0,0,0,.35);
+  --danger:#f97066;--ok:#32d583}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
-  line-height:1.6;-webkit-font-smoothing:antialiased}
+  line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
 header.site{background:var(--header);color:var(--header-ink);border-bottom:1px solid rgba(255,255,255,.08)}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;color:var(--header-ink);text-decoration:none}
 .brand span.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--lime);font-size:15px}
-header.site nav a{color:var(--header-ink);opacity:.82;text-decoration:none;font-size:14px;margin-left:18px}
+header.site nav{display:flex;flex-wrap:wrap;gap:16px}
+header.site nav a{color:var(--header-ink);opacity:.86;text-decoration:none;font-size:14px}
 header.site nav a:hover{opacity:1;text-decoration:underline}
-main{padding:56px 0 8px}
-.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
-.hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:46ch;margin:0 0 26px}
-.hero .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
-  text-decoration:none;font-weight:650;padding:13px 22px;border-radius:14px;box-shadow:var(--shadow)}
+main{padding:40px 0 24px}
+.hero h1{font-size:clamp(28px,4.4vw,42px);line-height:1.18;letter-spacing:-.02em;margin:0 0 14px}
+.hero p.lead{font-size:clamp(16px,2vw,18.5px);color:var(--muted);max-width:54ch;margin:0 0 24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:650;padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);border:none;cursor:pointer;font-size:15px}
+.cta.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);
-  background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+  background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:16px}
 .badge b{color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:44px 0 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
-.card p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
-.card .tag{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--surface2);
-  border:1px solid var(--line);border-radius:8px;padding:2px 7px;margin-right:6px;display:inline-block;margin-bottom:8px}
-.card a.go{font-weight:650;text-decoration:none}
-.card.soon{opacity:.72}
-section.block{margin:52px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:20px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card h3{margin:0 0 8px;font-size:17.5px;letter-spacing:-.01em}
+.card p{margin:0 0 14px;color:var(--muted);font-size:14.5px;flex:1}
+.card .tag{font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--surface2);
+  border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin-right:6px;display:inline-block;margin-bottom:10px;width:fit-content}
+.card a.go{font-weight:650;text-decoration:none;font-size:14.5px}
+section.block{margin:46px 0 0}
 section.block h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px}
-.prose{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 6px;box-shadow:var(--shadow)}
-.prose h3{font-size:16px;margin:18px 0 6px}
-.prose p,.prose li{color:var(--muted);font-size:14.7px}
-.prose ul{padding-left:20px}
-footer.site{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;color:var(--muted);font-size:14px}
-footer.site nav a{color:var(--muted);text-decoration:none;margin-right:16px}
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.prose h1{font-size:clamp(24px,3.6vw,34px);line-height:1.22;margin:0 0 12px}
+.prose h2{font-size:20px;margin:28px 0 10px}
+.prose h3{font-size:16.5px;margin:20px 0 6px}
+.prose p,.prose li{color:var(--muted);font-size:15px}
+.prose ul,.prose ol{padding-left:20px}
+.prose table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+.prose th{background:var(--surface2);color:var(--ink)}
+.tool-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin:18px 0 28px}
+label.fld{display:block;font-weight:600;font-size:13.5px;margin:12px 0 6px;color:var(--ink)}
+textarea,input[type="text"],input[type="number"],select{
+  width:100%;background:var(--surface2);color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;padding:11px 12px;font-family:var(--mono);font-size:13.5px}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:10px 0}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+button.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:10px;
+  padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer}
+button.btn.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:20px;font-weight:700;font-family:var(--mono);margin-top:2px}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px;margin-top:10px;border:1px solid var(--line);background:var(--surface2)}
+.msg.ok{color:var(--ok);border-color:var(--ok)}
+.msg.err{color:var(--danger);border-color:var(--danger)}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.breadcrumb a{text-decoration:none}
+.meta{font-size:13px;color:var(--muted);margin-bottom:18px}
+footer.site{border-top:1px solid var(--line);margin-top:52px;padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
+footer.site nav a{color:var(--muted);text-decoration:none}
 footer.site nav a:hover{color:var(--ink);text-decoration:underline}
-.adslot{max-width:980px;margin:36px auto 0;padding:0 20px}
-.adslot > div{border:1px dashed var(--line);border-radius:12px;min-height:90px;display:grid;place-items:center;
-  color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.check-list{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+.check-list label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);cursor:pointer}
+.pw-out{font-family:var(--mono);font-size:17px;word-break:break-all;background:var(--surface2);
+  border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;min-height:52px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132379225875591"
@@ -75,104 +107,116 @@ footer.site nav a:hover{color:var(--ink);text-decoration:underline}
 <body>
 <header class="site">
   <div class="wrap">
-    <div class="brand"><span class="mark">◆</span> LocalTool Hub</div>
+    <a class="brand" href="index.html"><span class="mark">◆</span> LocalTool Hub</a>
     <nav aria-label="Site">
-      <a href="#tools">Tools</a>
-      <a href="#about">About</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="index.html#guides">Guides</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
-
 <main class="wrap">
+
   <section class="hero">
-    <p class="badge">🔒 <b>0 uploads</b> · everything runs in your browser</p>
-    <h1>Free tools that keep your files on your device.</h1>
-    <p class="lead">Convert, compress and merge images without sending a single byte to a server. No account, no watermark, no file size paywall.</p>
-    <a class="cta" href="https://dogginar-byte.github.io/dogginar/">Open the image tools →</a>
+    <p class="badge">🔒 <b>0 uploads</b> · 5 live browser tools · 3 practical privacy &amp; format guides</p>
+    <h1>Free browser tools that keep your files on your device.</h1>
+    <p class="lead">Convert images, format JSON, generate cryptographic passwords, count UTF-8 bytes, and calculate exact image dimensions — all running locally in your browser with no account, no watermark, and no server uploads.</p>
+    <div class="hero-actions">
+      <a class="cta" href="https://dogginar-byte.github.io/dogginar/">Open Image Converter &amp; PDF →</a>
+      <a class="cta secondary" href="#tools">Browse All 5 Tools</a>
+    </div>
   </section>
 
-  <section id="tools">
+  <section class="block" id="tools">
+    <h2>Live Browser Utilities</h2>
     <div class="grid">
       <article class="card">
-        <span class="tag">01</span>
+        <span class="tag">Images · PDF</span>
         <h3>Image Converter, Compressor &amp; Image to PDF</h3>
-        <p>PNG · JPEG · WebP conversion, quality-controlled compression, automatic EXIF removal, batch ZIP download, and merging images into a single PDF.</p>
+        <p>Convert PNG, JPEG, and WebP locally, adjust compression quality, strip EXIF GPS metadata automatically, download batches as ZIP, or merge photos into one PDF.</p>
         <a class="go" href="https://dogginar-byte.github.io/dogginar/">Open tool →</a>
       </article>
-      <article class="card soon">
-        <span class="tag">02</span>
-        <h3>Next tool — in development</h3>
-        <p>More small utilities are being added here. Each one is built the same way: works offline, no sign-up, nothing uploaded.</p>
-        <a class="go" href="#contact">Suggest a tool →</a>
+      <article class="card">
+        <span class="tag">Developer</span>
+        <h3>JSON Formatter, Validator &amp; Minifier</h3>
+        <p>Prettify or minify JSON, validate syntax with clear error messages, sort object keys alphabetically, and copy or download clean output with zero data sent to any server.</p>
+        <a class="go" href="tools/json-formatter.html">Open tool →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Security</span>
+        <h3>Password, UUID v4 &amp; SHA-256 Generator</h3>
+        <p>Generate strong random passwords using the browser's Web Crypto API, estimate entropy bits, create UUID v4 identifiers, and compute SHA-256 / SHA-1 hashes offline.</p>
+        <a class="go" href="tools/password-generator.html">Open tool →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Writing · i18n</span>
+        <h3>Word, Character &amp; UTF-8 Byte Counter</h3>
+        <p>Count words, characters with and without spaces, lines, reading time, and exact UTF-8 byte sizes (including Korean/CJK characters), plus quick case and duplicate-line tools.</p>
+        <a class="go" href="tools/text-tools.html">Open tool →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Design · Media</span>
+        <h3>Aspect Ratio &amp; Resize Calculator</h3>
+        <p>Find the exact reduced ratio of any image or video, calculate proportional target dimensions without distortion, and look up common web and social media resolutions.</p>
+        <a class="go" href="tools/aspect-ratio.html">Open tool →</a>
       </article>
     </div>
   </section>
 
-  <div class="adslot" aria-hidden="true"><div>Advertisement</div></div>
-
-  <section class="block" id="about">
-    <h2>About this site</h2>
-    <div class="prose">
-      <p>LocalTool Hub is a small collection of browser utilities for people who would rather not upload private files to a stranger's server. Every tool is a static page that does its work with the browser's own APIs, so it works on a phone, on a laptop, and even on a slow connection once loaded.</p>
-      <p>The site is run by an independent developer. It is free to use, and advertising keeps it free.</p>
+  <section class="block" id="guides">
+    <h2>Practical Guides</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Guide · Formats</span>
+        <h3>WebP vs JPEG vs PNG: Which Image Format Should You Use?</h3>
+        <p>A clear comparison of lossy vs lossless compression, transparency support, typical file size savings, and real-world recommendations for websites, screenshots, and archives.</p>
+        <a class="go" href="guides/webp-vs-jpeg-vs-png.html">Read guide →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Guide · Privacy</span>
+        <h3>What EXIF Metadata Hides in Your Photos (and How to Remove It)</h3>
+        <p>Learn which sensitive details — including GPS coordinates, camera serial info, and timestamps — travel inside phone photos, and how to strip them before posting online.</p>
+        <a class="go" href="guides/exif-privacy-guide.html">Read guide →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Guide · Architecture</span>
+        <h3>How Client-Side Browser Tools Protect Private Files</h3>
+        <p>Understand the difference between traditional server-upload converters and modern Web API utilities that process images, JSON, and text entirely in local memory.</p>
+        <a class="go" href="guides/browser-only-privacy.html">Read guide →</a>
+      </article>
     </div>
   </section>
 
-  <section class="block" id="privacy">
-    <h2>Privacy Policy</h2>
+  <section class="block">
+    <h2>Frequently Asked Questions</h2>
     <div class="prose">
-      <h3>Your files</h3>
-      <p>Files you open in the tools are processed locally in your browser. They are never uploaded, transmitted or stored by us, and we cannot see, access or recover them. Closing or reloading the tab discards everything.</p>
-      <h3>Data we collect</h3>
-      <p>The tools themselves collect no personal data and set no cookies. Like most websites, the hosting provider may keep standard server logs (IP address, browser type, time of visit) for security and reliability.</p>
-      <h3>Advertising and cookies</h3>
-      <p>This site may display advertising served by third parties such as Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the internet. You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ad Settings</a>, and opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>. Visitors in the EEA, the UK and Switzerland are shown a consent notice where required by law.</p>
-      <h3>Analytics</h3>
-      <p>This site does not run its own analytics scripts. Hosting-level logs are used only for security and reliability.</p>
-      <h3>Your choices</h3>
-      <p>You can block or delete cookies in your browser settings at any time; the tools themselves keep working because they do not depend on cookies.</p>
-      <h3>Children</h3>
-      <p>This site is not directed at children under 13 and we do not knowingly collect their personal information.</p>
-      <h3>Changes</h3>
-      <p>If this policy changes, the updated version will be published on this page with a new date.</p>
-      <p><em>Last updated: 2026-12-16</em></p>
+      <h3>Do any of these tools upload my files or text?</h3>
+      <p>No. Every converter, formatter, and generator on LocalTool Hub runs purely inside your web browser using standard Web APIs (Canvas, Web Crypto, Blob, and FileReader). When you close or reload the tab, the processed data is cleared from memory.</p>
+      <h3>Are these tools free to use?</h3>
+      <p>Yes. All utilities and guides are free without registration, watermarks, or daily file limits. Advertising helps keep the site maintained and accessible.</p>
+      <h3>Do they work on mobile phones and slower connections?</h3>
+      <p>Yes. Because the pages are lightweight static HTML and JavaScript without heavy backend round-trips, they load quickly on both desktop and mobile browsers.</p>
     </div>
   </section>
 
-  <section class="block" id="terms">
-    <h2>Terms of Use</h2>
-    <div class="prose">
-      <ul>
-        <li>These tools are provided free of charge, “as is”, without warranties of any kind. Always keep your original files and check results before deleting sources.</li>
-        <li>You are responsible for ensuring you have the right to process and use the files you open here, and for how you use the outputs.</li>
-        <li>Because processing happens on your device, results can vary slightly between browsers and versions (for example WebP encoding support).</li>
-        <li>To the maximum extent permitted by law, the operator is not liable for data loss or damages arising from use of these tools.</li>
-        <li>Continued use of this site means you accept these terms and the Privacy Policy.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block" id="contact">
-    <h2>Contact</h2>
-    <div class="prose">
-      <p>Questions, bug reports or tool requests are welcome through GitHub at <a href="https://github.com/dogginar-byte" rel="noopener nofollow" target="_blank">@dogginar-byte</a>.</p>
-      <p>For privacy questions, the same channel reaches the site operator.</p>
-    </div>
-  </section>
 </main>
-
 <footer class="site">
   <div class="wrap">
     <nav aria-label="Footer">
-      <a href="#tools">Tools</a>
-      <a href="#about">About</a>
-      <a href="#privacy">Privacy Policy</a>
-      <a href="#terms">Terms</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="dogginar/">Image Tools</a>
+      <a href="tools/json-formatter.html">JSON Formatter</a>
+      <a href="tools/password-generator.html">Password &amp; Hash</a>
+      <a href="tools/text-tools.html">Text &amp; Byte Counter</a>
+      <a href="tools/aspect-ratio.html">Aspect Ratio</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
     </nav>
-    <p>© 2026 LocalTool Hub. Files stay on your device.</p>
+    <p>© 2026 LocalTool Hub. All tools run locally in your browser — files and text never leave your device.</p>
   </div>
 </footer>
 </body>
